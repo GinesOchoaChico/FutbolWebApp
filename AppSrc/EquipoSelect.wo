@@ -1,0 +1,90 @@
+Use cWebView.pkg
+Use cWebList.pkg
+Use cWebColumn.pkg
+Use cWebButton.pkg
+Use tWebNavigateData.pkg
+
+Use Liga.dd
+Use Equipo.dd
+
+Register_Object oEquipoZoom
+
+Object oEquipoSelect is a cWebView
+
+    Set psCaption to "Equipos"
+    Set pbShowCaption to True
+    Set piColumnCount to 12
+
+    Object oLiga_DD is a cLigaDataDictionary
+    End_Object
+
+    Object oEquipo_DD is a cEquipoDataDictionary
+        Set DDO_Server to oLiga_DD
+    End_Object
+
+    Set Main_DD to oEquipo_DD
+    Set Server to oEquipo_DD
+
+    Procedure OnLoad
+        Forward Send OnLoad
+        Send Find of oEquipo_DD FIRST_RECORD 1
+    End_Procedure
+
+    Object oNuevoEquipoBtn is a cWebButton
+        Set psCaption to "Nuevo equipo"
+        Set piColumnSpan to 12
+
+        Procedure OnClick
+            Send NavigateForward of oEquipoZoom Self
+        End_Procedure
+
+        Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
+            Move True to NavigateData.bNewRecord
+        End_Procedure
+    End_Object
+
+    Object oEquipoList is a cWebList
+        Set Server to oEquipo_DD
+        Set piColumnSpan to 12
+        Set pbFillHeight to True
+        Set pbDataAware to True
+        Set piSortColumn to 0
+
+        Object oEquipo_Nombre is a cWebColumn
+            Entry_Item equipo.Nombre
+            Set psCaption to "Nombre"
+            Set piWidth to 50
+        End_Object
+
+        Object oEquipo_LigaID is a cWebColumn
+            Entry_Item equipo.LigaID
+            Set psCaption to "Liga ID"
+            Set piWidth to 20
+        End_Object
+
+        Object oLiga_Nombre is a cWebColumn
+            Entry_Item liga.Nombre
+            Set psCaption to "Liga"
+            Set piWidth to 30
+        End_Object
+
+        Procedure OnRowClick String sRowID
+            tWebNavigateData NavigateData
+
+            Get GetNavigateData to NavigateData
+
+            Case Begin
+                Case (NavigateData.eNavigateType = nfFromChild)
+                Case (NavigateData.eNavigateType = nfFromMain)
+                    Send NavigateClose Self
+                    Case Break
+
+                Case Else
+                    Send NavigateForward of oEquipoZoom Self
+                    Case Break
+            Case End
+        End_Procedure
+
+    End_Object
+
+End_Object

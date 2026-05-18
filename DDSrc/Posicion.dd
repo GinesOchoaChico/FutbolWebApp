@@ -1,0 +1,20 @@
+Use DataDict.pkg
+
+Open posicion
+
+Class cPosicionDataDictionary is a DataDictionary
+
+    Procedure Construct_Object
+        Forward Send Construct_Object
+
+        Set Main_File to posicion.File_Number
+
+        Set Field_Label_Long Field posicion.ID to "ID"
+        Set Field_Label_Long Field posicion.Nombre to "Nombre"
+
+        Set Field_Option Field posicion.ID DD_NoEnter to True
+        Set Field_Option Field posicion.ID DD_NoPut to True
+        Set Field_Option Field posicion.Nombre DD_Required to True
+    End_Procedure
+
+End_Class

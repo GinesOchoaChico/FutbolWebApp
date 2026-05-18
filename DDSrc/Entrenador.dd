@@ -1,0 +1,26 @@
+Use DataDict.pkg
+Use Equipo.dd
+
+Open entrenador
+
+Class cEntrenadorDataDictionary is a DataDictionary
+
+    Procedure Construct_Object
+        Forward Send Construct_Object
+
+        Set Main_File to entrenador.File_Number
+
+        Set Field_Label_Long Field entrenador.ID to "ID"
+        Set Field_Label_Long Field entrenador.Nombre to "Nombre"
+        Set Field_Label_Long Field entrenador.Apellido to "Apellido"
+        Set Field_Label_Long Field entrenador.Nacionalidad to "Nacionalidad"
+        Set Field_Label_Long Field entrenador.EquipoID to "Equipo"
+
+        Set Field_Option Field entrenador.ID DD_NoEnter to True
+        Set Field_Option Field entrenador.ID DD_NoPut to True
+        Set Field_Option Field entrenador.Nombre DD_Required to True
+        Set Field_Option Field entrenador.Apellido DD_Required to True
+        Set Field_Option Field entrenador.EquipoID DD_Required to True
+    End_Procedure
+
+End_Class

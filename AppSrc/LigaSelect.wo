@@ -1,0 +1,91 @@
+Use cWebView.pkg
+Use cWebList.pkg
+Use cWebColumn.pkg
+Use cWebButton.pkg
+Use tWebNavigateData.pkg
+
+Use Liga.dd
+
+Register_Object oLigaZoom
+
+Object oLigaSelect is a cWebView
+
+    Set psCaption to "Ligas"
+    Set pbShowCaption to True
+    Set piColumnCount to 12
+
+    Object oLiga_DD is a cLigaDataDictionary
+    End_Object
+
+    Set Main_DD to oLiga_DD
+    Set Server to oLiga_DD
+
+    Procedure OnLoad
+        Forward Send OnLoad
+        Send Find of oLiga_DD FIRST_RECORD 1
+    End_Procedure
+
+    Object oNuevaLigaBtn is a cWebButton
+        Set psCaption to "Nueva liga"
+        Set piColumnSpan to 12
+
+        Procedure OnClick
+            Send NavigateForward of oLigaZoom Self
+        End_Procedure
+
+        Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
+            Move True to NavigateData.bNewRecord
+        End_Procedure
+    End_Object
+
+    Object oLigaList is a cWebList
+        Set Server to oLiga_DD
+        Set piColumnSpan to 12
+        Set pbFillHeight to True
+        Set pbDataAware to True
+        Set piSortColumn to 0
+
+        Object oLiga_Nombre is a cWebColumn
+            Entry_Item liga.Nombre
+            Set psCaption to "Nombre"
+            Set piWidth to 40
+        End_Object
+
+        Object oLiga_Pais is a cWebColumn
+            Entry_Item liga.Pais
+            Set psCaption to "País"
+            Set piWidth to 30
+        End_Object
+
+        Object oLiga_Equipos is a cWebColumn
+            Entry_Item liga.Equipos
+            Set psCaption to "Equipos"
+            Set piWidth to 15
+        End_Object
+
+        Object oLiga_EquiposMax is a cWebColumn
+            Entry_Item liga.EquiposMax
+            Set psCaption to "Máximo"
+            Set piWidth to 15
+        End_Object
+
+        Procedure OnRowClick String sRowID
+            tWebNavigateData NavigateData
+
+            Get GetNavigateData to NavigateData
+
+            Case Begin
+                Case (NavigateData.eNavigateType = nfFromChild)
+                Case (NavigateData.eNavigateType = nfFromMain)
+                    Send NavigateClose Self
+                    Case Break
+
+                Case Else
+                    Send NavigateForward of oLigaZoom Self
+                    Case Break
+            Case End
+        End_Procedure
+
+    End_Object
+
+End_Object

@@ -1,0 +1,72 @@
+Use cWebView.pkg
+Use cWebList.pkg
+Use cWebColumn.pkg
+Use cWebButton.pkg
+
+Use Posicion.dd
+
+Register_Object oPosicionZoom
+
+Object oPosicionSelect is a cWebView
+
+    Set psCaption to "Posiciones"
+    Set pbShowCaption to True
+    Set piColumnCount to 12
+
+    Object oPosicion_DD is a cPosicionDataDictionary
+    End_Object
+
+    Set Main_DD to oPosicion_DD
+    Set Server to oPosicion_DD
+
+    Procedure OnLoad
+        Forward Send OnLoad
+        Send Find of oPosicion_DD FIRST_RECORD 1
+    End_Procedure
+
+    Object oNuevaPosicionBtn is a cWebButton
+        Set psCaption to "Nueva posición"
+        Set piColumnSpan to 12
+
+        Procedure OnClick
+            Send NavigateForward of oPosicionZoom Self
+        End_Procedure
+
+        Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
+            Move True to NavigateData.bNewRecord
+        End_Procedure
+    End_Object
+
+    Object oPosicionList is a cWebList
+        Set Server to oPosicion_DD
+        Set piColumnSpan to 12
+        Set pbFillHeight to True
+        Set pbDataAware to True
+        Set piSortColumn to 0
+
+        Object oPosicion_Nombre is a cWebColumn
+            Entry_Item posicion.Nombre
+            Set psCaption to "Nombre"
+            Set piWidth to 100
+        End_Object
+
+        Procedure OnRowClick String sRowID
+            tWebNavigateData NavigateData
+
+            Get GetNavigateData to NavigateData
+
+            Case Begin
+                Case (NavigateData.eNavigateType = nfFromChild)
+                Case (NavigateData.eNavigateType = nfFromMain)
+                    Send NavigateClose Self
+                    Case Break
+
+                Case Else
+                    Send NavigateForward of oPosicionZoom Self
+                    Case Break
+            Case End
+        End_Procedure
+
+    End_Object
+
+End_Object

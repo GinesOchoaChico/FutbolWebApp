@@ -1,0 +1,58 @@
+Use cWebView.pkg
+Use cWebForm.pkg
+Use cWebButton.pkg
+
+Use Posicion.dd
+
+Object oPosicionZoom is a cWebView
+
+    Set psCaption to "Posición"
+    Set pbShowCaption to True
+    Set piColumnCount to 12
+
+    Object oPosicion_DD is a cPosicionDataDictionary
+    End_Object
+
+    Set Main_DD to oPosicion_DD
+    Set Server to oPosicion_DD
+
+    Object oPosicion_ID is a cWebForm
+        Entry_Item posicion.ID
+        Set psLabel to "ID"
+        Set piColumnSpan to 3
+    End_Object
+
+    Object oPosicion_Nombre is a cWebForm
+        Entry_Item posicion.Nombre
+        Set psLabel to "Nombre"
+        Set piColumnSpan to 9
+    End_Object
+
+    Object oGuardarBtn is a cWebButton
+        Set psCaption to "Guardar"
+        Set piColumnSpan to 4
+
+        Procedure OnClick
+            Send Request_Save of oPosicion_DD
+        End_Procedure
+    End_Object
+
+    Object oBorrarBtn is a cWebButton
+        Set psCaption to "Borrar"
+        Set piColumnSpan to 4
+
+        Procedure OnClick
+            Send Request_Delete of oPosicion_DD
+        End_Procedure
+    End_Object
+
+    Object oVolverBtn is a cWebButton
+        Set psCaption to "Volver"
+        Set piColumnSpan to 4
+
+        Procedure OnClick
+            Send NavigateClose Self
+        End_Procedure
+    End_Object
+
+End_Object

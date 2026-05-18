@@ -1,0 +1,23 @@
+Use DataDict.pkg
+Use Liga.dd
+
+Open equipo
+
+Class cEquipoDataDictionary is a DataDictionary
+
+    Procedure Construct_Object
+        Forward Send Construct_Object
+
+        Set Main_File to equipo.File_Number
+
+        Set Field_Label_Long Field equipo.ID to "ID"
+        Set Field_Label_Long Field equipo.Nombre to "Nombre"
+        Set Field_Label_Long Field equipo.LigaID to "Liga"
+
+        Set Field_Option Field equipo.ID DD_NoEnter to True
+        Set Field_Option Field equipo.ID DD_NoPut to True
+        Set Field_Option Field equipo.Nombre DD_Required to True
+        Set Field_Option Field equipo.LigaID DD_Required to True
+    End_Procedure
+
+End_Class

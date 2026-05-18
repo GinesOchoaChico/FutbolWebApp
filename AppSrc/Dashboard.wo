@@ -1,0 +1,83 @@
+Use cWebView.pkg
+Use cWebGroup.pkg
+Use cWebHtmlBox.pkg
+
+Register_Object oLigaSelect
+Register_Object oEquipoSelect
+Register_Object oEntrenadorSelect
+Register_Object oJugadorSelect
+Register_Object oPosicionSelect
+
+Object oDashboard is a cWebView
+
+    Set psCaption to "FutbolWebApp"
+    Set pbShowCaption to True
+    Set piColumnCount to 12
+
+    Object oTilesGroup is a cWebGroup
+        Set psCaption to "Panel principal"
+        Set piColumnSpan to 12
+        Set piColumnCount to 12
+        Set pbShowBorder to False
+        Set psCSSClass to "TilesGroup"
+
+        Object oTileLigas is a cWebHtmlBox
+            Set piColumnSpan to 6
+            Set psCSSClass to "Tile"
+            Set pbServerOnClick to True
+            Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="open" data-OnClickParam="ligas"><div class="Tile_Title">Ligas</div><div class="Tile_Subtitle">Ver ligas</div></div>'
+
+            Procedure OnClick String sId String sParam
+                Send NavigateForward of oLigaSelect Self
+            End_Procedure
+        End_Object
+
+        Object oTileEquipos is a cWebHtmlBox
+            Set piColumnSpan to 6
+            Set piColumnIndex to 6
+            Set psCSSClass to "Tile LightAlternate"
+            Set pbServerOnClick to True
+            Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="open" data-OnClickParam="equipos"><div class="Tile_Title">Equipos</div><div class="Tile_Subtitle">Ver equipos</div></div>'
+
+            Procedure OnClick String sId String sParam
+                Send NavigateForward of oEquipoSelect Self
+            End_Procedure
+        End_Object
+
+        Object oTileEntrenadores is a cWebHtmlBox
+            Set piColumnSpan to 6
+            Set psCSSClass to "Tile Dark"
+            Set pbServerOnClick to True
+            Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="open" data-OnClickParam="entrenadores"><div class="Tile_Title">Entrenadores</div><div class="Tile_Subtitle">Ver entrenadores</div></div>'
+
+            Procedure OnClick String sId String sParam
+                Send NavigateForward of oEntrenadorSelect Self
+            End_Procedure
+        End_Object
+
+        Object oTileJugadores is a cWebHtmlBox
+            Set piColumnSpan to 6
+            Set piColumnIndex to 6
+            Set psCSSClass to "Tile DarkAlternate"
+            Set pbServerOnClick to True
+            Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="open" data-OnClickParam="jugadores"><div class="Tile_Title">Jugadores</div><div class="Tile_Subtitle">Ver jugadores</div></div>'
+
+            Procedure OnClick String sId String sParam
+                Send NavigateForward of oJugadorSelect Self
+            End_Procedure
+        End_Object
+
+        Object oTilePosiciones is a cWebHtmlBox
+            Set piColumnSpan to 6
+            Set psCSSClass to "Tile"
+            Set pbServerOnClick to True
+            Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="open" data-OnClickParam="posiciones"><div class="Tile_Title">Posiciones</div><div class="Tile_Subtitle">Ver posiciones</div></div>'
+
+            Procedure OnClick String sId String sParam
+                Send NavigateForward of oPosicionSelect Self
+            End_Procedure
+        End_Object
+
+    End_Object
+
+End_Object

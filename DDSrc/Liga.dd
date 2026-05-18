@@ -1,0 +1,23 @@
+Use DataDict.pkg
+
+Open liga
+
+Class cLigaDataDictionary is a DataDictionary
+
+    Procedure Construct_Object
+        Forward Send Construct_Object
+
+        Set Main_File to liga.File_Number
+
+        Set Field_Label_Long Field liga.ID to "ID"
+        Set Field_Label_Long Field liga.Nombre to "Nombre"
+        Set Field_Label_Long Field liga.Pais to "País"
+        Set Field_Label_Long Field liga.Equipos to "Equipos"
+        Set Field_Label_Long Field liga.EquiposMax to "Equipos máximos"
+
+        Set Field_Option Field liga.ID DD_NoEnter to True
+        Set Field_Option Field liga.ID DD_NoPut to True
+        Set Field_Option Field liga.Nombre DD_Required to True
+    End_Procedure
+
+End_Class

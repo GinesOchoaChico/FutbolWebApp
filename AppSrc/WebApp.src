@@ -1,0 +1,52 @@
+Use AllWebAppClasses.pkg
+
+Object oApplication is a cApplication
+End_Object
+
+Object oWebApp is a cWebApp
+
+    Set psTheme to "Df_Flat_Touch"
+    Set psApplicationTitle to "FutbolWebApp"
+    Set peApplicationStyle to wvsDrillDown
+    Set peAlignView to alignCenter
+
+    Object oViewStack is a cWebViewStack
+    End_Object
+
+    Object oHeaderPanel is a cWebPanel
+        Set peRegion to prTop
+        Set piHeight to 55
+
+        Object oCaptionPanel is a cWebPanel
+            Set peRegion to prCenter
+
+            Object oBreadcrumb is a cWebBreadcrumb
+                Set peBreadcrumbStyle to crumbCaption
+            End_Object
+
+        End_Object
+
+    End_Object
+
+    Use Dashboard.wo
+
+    Use LigaSelect.wo
+    Use LigaZoom.wo
+
+    Use EquipoSelect.wo
+    Use EquipoZoom.wo
+
+    Use EntrenadorSelect.wo
+    Use EntrenadorZoom.wo
+
+    Use JugadorSelect.wo
+    Use JugadorZoom.wo
+
+    Use PosicionSelect.wo
+    Use PosicionZoom.wo
+
+    Set phoDefaultView to oDashboard
+
+End_Object
+
+Send StartWebApp of oWebApp

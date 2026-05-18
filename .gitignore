@@ -1,0 +1,32 @@
+# Archivos compilados / ejecutables
+Programs/*.exe
+Programs/*.dll
+Programs/*.pdb
+Programs/*.dbg
+Programs/*.map
+
+# Temporales
+*.tmp
+*.bak
+*.old
+*.log
+*.cache
+
+# Carpetas temporales
+Backup/
+Temp/
+Cache/
+
+# Configuración local del IDE
+.vs/
+.idea/
+*.user
+*.suo
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# No subir contraseñas o configuraciones privadas
+*.secret
+*.env
